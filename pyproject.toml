@@ -11,7 +11,7 @@ dependencies = [
     "nltk >= 3.9",
     "philter-lite",
     "pyarrow",
-    "pyathena < 3.15",
+    "pyathena < 4.4",
     "rich",
 ]
 authors = [
