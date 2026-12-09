@@ -13,10 +13,8 @@ dependencies = [
     "pyarrow",
     "pyathena < 3.15",
     "rich",
-]
-authors = [
-  { name="Andy McMurry, PhD", email="andrew.mcmurry@childrens.harvard.edu" },
-  { name="Michael Terry", email="michael.terry@childrens.harvard.edu" },
+    # Security pins
+    "filelock >= 4.3.0"
 ]
 readme = "README.md"
 license = "Apache-2.0"
