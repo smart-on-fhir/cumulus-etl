@@ -93,7 +93,7 @@ jobs:
   nlp-regression:
     runs-on: ubuntu-latest
     steps:
-      run: echo "Ok"
+      - run: echo "Ok!!"
 
   bdf-validation:
     name: BDF validation
