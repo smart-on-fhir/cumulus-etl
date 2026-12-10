@@ -90,10 +90,6 @@ jobs:
           source .venv/bin/activate
           uv run ruff check --output-format=github .
 
-  nlp-regression:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "Ok!!"
 
   bdf-validation:
     name: BDF validation
