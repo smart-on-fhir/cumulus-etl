@@ -2,7 +2,7 @@ name: PyPI
 
 on:
   release:
-    types: [created]
+    types: [published]
 
 permissions:  # restrict by default, add more permissions in jobs that need them
   contents: read
@@ -16,7 +16,7 @@ jobs:
       id-token: write # this permission is required for PyPI "trusted publishing"
 
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
 
     - name: Install dependencies
       run: |
@@ -36,4 +36,4 @@ jobs:
         python -m build
 
     - name: Publish
-      uses: pypa/gh-action-pypi-publish@release/v1
+      uses: pypa/gh-action-pypi-publish@v1.14.3
