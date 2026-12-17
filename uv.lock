@@ -924,7 +924,7 @@ requires-dist = [
     { name = "boto3", specifier = ">=1.34.131" },
     { name = "cumulus-fhir-support", specifier = ">=1.12" },
     { name = "delta-spark", specifier = ">=4,<5" },
-    { name = "filelock", specifier = ">=4.4.1" },
+    { name = "filelock", specifier = ">=4.3.0" },
     { name = "httpx" },
     { name = "jambo", specifier = ">=0.1.7" },
     { name = "label-studio-sdk", specifier = ">=2" },
@@ -951,7 +951,7 @@ dev = [
 
 [[package]]
 name = "cumulus-fhir-support"
-version = "1.12.4"
+version = "1.12.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiobotocore" },
@@ -962,9 +962,9 @@ dependencies = [
     { name = "jwcrypto" },
     { name = "pyarrow" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/54/64/595b64e2d33667e8273688ac5f5153b466786bf5436f61a971216bf08c39/cumulus_fhir_support-1.12.4.tar.gz", hash = "sha256:eee3d5cf36cfd0d7d38cd5082df858e5938a962eda5df78cd4e2929daac90c71", size = 53540, upload-time = "2026-11-12T20:48:52.783Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/18/24/26c523555208b3b8c6590fd11e77f9dd8de5a2af2524460579fab9e41cc8/cumulus_fhir_support-1.12.5.tar.gz", hash = "sha256:8a7e960673c643641f5099a5b414dcb9fecc72048ba09a8003b20c4e8c42cd7e", size = 53932, upload-time = "2026-12-17T15:07:10.2Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/77/ec/6f5f29d863eeda6bc5ea5db341a7e53e72e43924393935d67990bef1f662/cumulus_fhir_support-1.12.4-py3-none-any.whl", hash = "sha256:85964e3657899af1884f47e0f387d5cf1728f6b8992aa76ea1fa41b3cc3a53e3", size = 38372, upload-time = "2026-11-12T20:48:51.444Z" },
+    { url = "https://files.pythonhosted.org/packages/dc/70/34cd07f09b43041b596192adb45a5e09040f94279cda77809ff7458191e3/cumulus_fhir_support-1.12.5-py3-none-any.whl", hash = "sha256:0ed64067e61f5583fc621f8a18ae4ac983ec29fd74cd171c4b48f06a287586ed", size = 38561, upload-time = "2026-12-17T15:07:09.096Z" },
 ]
 
 [[package]]
