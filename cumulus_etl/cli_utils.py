@@ -13,7 +13,7 @@ import urllib.parse
 from collections.abc import Iterable
 
 import cumulus_fhir_support as cfs
-import rich
+import rich.prompt
 
 from cumulus_etl import common, errors
 
