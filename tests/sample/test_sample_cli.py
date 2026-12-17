@@ -133,6 +133,30 @@ class TestSample(AsyncTestCase):
         # Asked for two, but only one got picked because the non-text notes were skipped
         self.assert_output("note_ref\nDocumentReference/with-text\n")
 
+    async def test_run_sample_prints_unparsed_mimetypes(self):
+        with common.NdjsonWriter(cfs.FsPath(f"{self.tmpdir}/docrefs.ndjson")) as writer:
+            for doc_id in ("pdf1", "pdf2"):
+                writer.write(
+                    {
+                        "resourceType": "DocumentReference",
+                        "id": doc_id,
+                        "content": [
+                            {"attachment": {"contentType": "application/pdf", "data": "AA=="}}
+                        ],
+                    }
+                )
+
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            with self.assert_fatal_exit(errors.NOTES_NOT_FOUND_WITH_TEXT):
+                await self.run_sample(input_path=self.tmpdir)
+        self.assertEqual(
+            2,
+            stderr.getvalue().count(
+                "Skipped note with unparsed extracted data. Detected mimetype(s): application/pdf"
+            ),
+        )
+
     async def test_error_with_no_notes(self):
         with self.assert_fatal_exit(errors.NOTES_NOT_FOUND):
             await self.run_sample(input_path=self.tmpdir)
