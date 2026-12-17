@@ -159,6 +159,12 @@ async def scan_notes(
 
         # First, make sure it has available text. We only want to sample notes with inlined text.
         if not cfs.note_res_has_text(resource):
+            unparsed_mimetypes = cfs.get_unparsed_note_mimetypes(resource)
+            if unparsed_mimetypes:
+                rich.print(
+                    f"Skipped note with unparsed extracted data. Detected mimetype(s): {', '.join(unparsed_mimetypes)}",
+                    file=sys.stderr,
+                )
             continue
 
         text_count += 1

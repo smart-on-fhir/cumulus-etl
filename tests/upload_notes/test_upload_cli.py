@@ -345,6 +345,22 @@ class TestUploadNotes(AsyncTestCase):
 
         self.assertEqual({"DocumentReference/D2"}, self.get_pushed_refs())
 
+    async def test_run_upload_notes_deids_log(self):
+        pdf = {"attachment": {"contentType": "application/pdf", "data": "AA=="}}
+        with tempfile.TemporaryDirectory() as tmpdir:
+            with common.NdjsonWriter(cfs.FsPath(f"{tmpdir}/docs.ndjson")) as writer:
+                writer.write(TestUploadNotes.make_docref("unparsed-pdf-00111", content=[pdf]))
+                writer.write(TestUploadNotes.make_docref("D2"))
+            stdout = io.StringIO()
+            with contextlib.redirect_stdout(stdout):
+                await self.run_upload_notes(input_path=tmpdir, philter="disable")
+
+        self.assertEqual({"DocumentReference/D2"}, self.get_pushed_refs())
+        self.assertIn(
+            "found unparsed data. Detected mimetype(s): application/pdf\n", stdout.getvalue()
+        )
+        self.assertNotIn("unparsed-pdf-00111", stdout.getvalue())
+
     async def test_successful_push_to_label_studio(self):
         await self.run_upload_notes()
 

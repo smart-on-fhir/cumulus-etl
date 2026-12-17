@@ -123,7 +123,14 @@ async def read_notes_from_ndjson(
         try:
             text = cfs.get_text_from_note_res(resource)
         except Exception:
-            rich.print(f"Skipping {note_ref}: no text found.")
+            if unparsed_mimetypes := cfs.get_unparsed_note_mimetypes(resource):
+                anon_id = codebook.fake_id(resource["resourceType"], resource["id"])
+                rich.print(
+                    f"Skipping {resource['resourceType']}/{anon_id}, found unparsed data. "
+                    f"Detected mimetype(s): {', '.join(sorted(unparsed_mimetypes))}"
+                )
+            else:
+                rich.print(f"Skipping {note_ref}: no text found.")
             continue
 
         # Grab a bunch of the metadata
