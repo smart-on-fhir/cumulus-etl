@@ -75,25 +75,15 @@ jobs:
           thresholdModified: 1
 
   lint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Install linters
-        run: |
-          python -m pip install --upgrade uv
-          uv venv
-          uv sync
-
-      - name: Run ruff
-        run: |
-          source .venv/bin/activate
-          uv run ruff check --output-format=github .
+    uses: smart-on-fhir/smart-actions/.github/workflows/linting-template.yaml@main
+    with:
+      PYTHON_VERSION: "3.11"
+      SHOULD_LINT_SQL: true
 
   nlp-regression:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "No check requried; job is for orphaned CI task compatibility"
+      - run: echo "No check required; job is for orphaned CI task compatibility"
 
   bdf-validation:
     name: BDF validation
