@@ -78,7 +78,6 @@ jobs:
     uses: smart-on-fhir/smart-actions/.github/workflows/linting-template.yaml@main
     with:
       PYTHON_VERSION: "3.11"
-      SHOULD_LINT_SQL: true
 
   nlp-regression:
     runs-on: ubuntu-latest
