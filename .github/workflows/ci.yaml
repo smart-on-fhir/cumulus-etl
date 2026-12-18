@@ -73,8 +73,13 @@ jobs:
           thresholdAll: .98
           thresholdNew: 1
           thresholdModified: 1
-
+  
   lint:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "No check required; job is for orphaned CI task compatibility"
+
+  formatting:
     uses: smart-on-fhir/smart-actions/.github/workflows/linting-template.yaml@main
     with:
       PYTHON_VERSION: "3.11"
