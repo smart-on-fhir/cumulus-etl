@@ -28,6 +28,11 @@ jobs:
         run: docker compose run --rm --pull never cumulus-etl --version
 
   unittest:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "No check required; job is for orphaned CI task compatibility"
+
+  unit-test:
     uses: smart-on-fhir/smart-actions/.github/workflows/unit-testing-template.yaml@main
     permissions:
       contents: read
