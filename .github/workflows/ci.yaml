@@ -30,6 +30,9 @@ jobs:
   unittest:
     name: unit tests
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11"]
     steps:
       - run: echo "No check required; job is for orphaned CI task compatibility"
 
