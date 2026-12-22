@@ -44,6 +44,7 @@ jobs:
     with:
       PYTHON_VERSIONS: '["3.11"]'
       PROJECT_NAME: cumulus_etl
+      USE_XDIST: true
 
   
   lint:

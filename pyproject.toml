@@ -33,6 +33,7 @@ dev = [
     "moto[server,s3] >= 5.0",
     "pytest",
     "pytest-cov",
+    "pytest-xdist",
     "respx",
     "time-machine",
     "pre-commit",
